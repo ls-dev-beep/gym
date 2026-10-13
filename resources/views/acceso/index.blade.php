@@ -3,7 +3,13 @@
 @section('titulo', 'Control de acceso')
 
 @section('contenido')
-    <h1 class="titulo text-5xl">Control de acceso</h1>
+    <div class="flex flex-wrap items-center justify-between gap-4">
+        <h1 class="titulo text-5xl">Control de acceso</h1>
+        <a href="{{ route('quiosco.index') }}" target="_blank"
+           class="titulo border-2 border-marca text-marca text-xl px-6 py-3 hover:bg-marca hover:text-sobre-marca transition">
+            Abrir pantalla de entrada
+        </a>
+    </div>
     <div class="franja"></div>
 
     <form method="POST" action="{{ route('acceso.registrar') }}" class="flex flex-wrap gap-3">

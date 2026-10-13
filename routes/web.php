@@ -7,6 +7,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MembresiaController;
 use App\Http\Controllers\PagoController;
 use App\Http\Controllers\PlanController;
+use App\Http\Controllers\QuioscoController;
 use App\Http\Controllers\SocioController;
 use Illuminate\Support\Facades\Route;
 
@@ -78,5 +79,14 @@ Route::middleware('auth')->group(function () {
         Route::post('/acceso', [AccesoController::class, 'registrar'])->name('acceso.registrar');
         Route::post('/socios/{socio}/entrada', [AccesoController::class, 'manual'])->name('acceso.manual');
         Route::get('/socios/{socio}/credencial', [CredencialController::class, 'show'])->name('socios.credencial');
+    });
+
+    // ---------- Pantalla de entrada para los socios (quiosco) ----------
+    Route::middleware('rol:administrador,recepcion,quiosco')->group(function () {
+        Route::get('/entrada', [QuioscoController::class, 'index'])->name('quiosco.index');
+        Route::get('/entrada/ping', [QuioscoController::class, 'ping'])->name('quiosco.ping');
+        Route::post('/entrada/validar', [QuioscoController::class, 'validar'])
+            ->middleware('throttle:60,1')
+            ->name('quiosco.validar');
     });
 });

@@ -12,6 +12,11 @@ class DashboardController extends Controller
 {
     public function __invoke(Request $request)
     {
+        // La cuenta de quiosco solo usa la pantalla de entrada
+        if ($request->user()->rol->nombre === 'quiosco') {
+            return redirect()->route('quiosco.index');
+        }
+
         $stats = null;
         $accesos = collect();
 

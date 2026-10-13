@@ -9,11 +9,12 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        DB::table('roles')->insert([
+        DB::table('roles')->insertOrIgnore([
             ['nombre' => 'administrador'],
             ['nombre' => 'recepcion'],
             ['nombre' => 'entrenador'],
             ['nombre' => 'socio'],
+            ['nombre' => 'quiosco'],
         ]);
 
         DB::table('sucursales')->insert([
