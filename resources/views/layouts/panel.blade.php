@@ -37,7 +37,7 @@
 
                 @if (Route::has($ruta))
                     <a href="{{ route($ruta) }}"
-                       class="titulo text-lg px-6 py-3.5 {{ request()->routeIs($ruta) ? 'bg-marca text-sobre-marca' : 'text-[#bdbdbd] hover:bg-panel hover:text-texto' }}">
+                       class="titulo text-lg px-6 py-3.5 {{ request()->routeIs($ruta, \Illuminate\Support\Str::before($ruta, '.') . '.*') ? 'bg-marca text-sobre-marca' : 'text-[#bdbdbd] hover:bg-panel hover:text-texto' }}">
                         {{ $texto }}
                     </a>
                 @else
@@ -69,6 +69,10 @@
 
         {{-- Contenido de cada pantalla --}}
         <main class="p-6 md:p-10 space-y-7">
+            @if (session('ok'))
+                <div class="bg-marca text-sobre-marca px-5 py-3 font-bold uppercase">{{ session('ok') }}</div>
+            @endif
+
             @yield('contenido')
         </main>
     </div>
