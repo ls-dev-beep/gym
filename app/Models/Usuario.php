@@ -34,6 +34,12 @@ class Usuario extends Authenticatable
         return $this->password_hash;
     }
 
+    // Nombre de la columna de contrasena (Laravel lo usa al re-cifrar el hash)
+    public function getAuthPasswordName(): string
+    {
+        return 'password_hash';
+    }
+
     // La tabla no tiene remember_token
     public function getRememberTokenName(): string
     {
