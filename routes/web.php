@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\MembresiaController;
+use App\Http\Controllers\PlanController;
 use App\Http\Controllers\SocioController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,7 +23,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
     // ---------- Socios ----------
-    // Administrador y recepcion: alta, edicion y cambio de estado
     Route::middleware('rol:administrador,recepcion')->group(function () {
         Route::get('/socios/crear', [SocioController::class, 'create'])->name('socios.create');
         Route::post('/socios', [SocioController::class, 'store'])->name('socios.store');
@@ -30,9 +31,26 @@ Route::middleware('auth')->group(function () {
         Route::patch('/socios/{socio}/estado', [SocioController::class, 'cambiarEstado'])->name('socios.estado');
     });
 
-    // Tambien el entrenador puede consultar
     Route::middleware('rol:administrador,recepcion,entrenador')->group(function () {
         Route::get('/socios', [SocioController::class, 'index'])->name('socios.index');
         Route::get('/socios/{socio}', [SocioController::class, 'show'])->name('socios.show');
+    });
+
+    // ---------- Planes (solo administrador) ----------
+    Route::middleware('rol:administrador')->group(function () {
+        Route::get('/planes', [PlanController::class, 'index'])->name('planes.index');
+        Route::get('/planes/crear', [PlanController::class, 'create'])->name('planes.create');
+        Route::post('/planes', [PlanController::class, 'store'])->name('planes.store');
+        Route::get('/planes/{plan}/editar', [PlanController::class, 'edit'])->name('planes.edit');
+        Route::put('/planes/{plan}', [PlanController::class, 'update'])->name('planes.update');
+        Route::patch('/planes/{plan}/estado', [PlanController::class, 'cambiarEstado'])->name('planes.estado');
+    });
+
+    // ---------- Membresias (administrador y recepcion) ----------
+    Route::middleware('rol:administrador,recepcion')->group(function () {
+        Route::get('/membresias', [MembresiaController::class, 'index'])->name('membresias.index');
+        Route::get('/socios/{socio}/membresias/crear', [MembresiaController::class, 'create'])->name('membresias.create');
+        Route::post('/socios/{socio}/membresias', [MembresiaController::class, 'store'])->name('membresias.store');
+        Route::patch('/membresias/{membresia}/cancelar', [MembresiaController::class, 'cancelar'])->name('membresias.cancelar');
     });
 });

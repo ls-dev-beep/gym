@@ -47,4 +47,21 @@ class Membresia extends Model
     {
         return $this->hasMany(Asistencia::class, 'membresia_id');
     }
+
+    /** Estado que se muestra al usuario (considera las fechas, no solo la columna). */
+    public function estadoVisible(): array
+    {
+        if ($this->estado === 'activa') {
+            if ($this->fecha_fin->lt(today())) {
+                return ['Vencida', 'text-peligro'];
+            }
+            if ($this->fecha_inicio->gt(today())) {
+                return ['Programada', 'text-suave'];
+            }
+
+            return ['Vigente', 'text-marca'];
+        }
+
+        return [ucfirst($this->estado), 'text-suave'];
+    }
 }

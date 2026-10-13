@@ -15,6 +15,7 @@
         ['Panel',             'dashboard',        ['administrador', 'recepcion', 'entrenador', 'socio']],
         ['Socios',            'socios.index',     ['administrador', 'recepcion', 'entrenador']],
         ['Membresías',        'membresias.index', ['administrador', 'recepcion']],
+        ['Planes',            'planes.index',     ['administrador']],
         ['Pagos',             'pagos.index',      ['administrador', 'recepcion']],
         ['Control de acceso', 'acceso.index',     ['administrador', 'recepcion']],
         ['Clases',            'clases.index',     ['administrador', 'recepcion', 'entrenador', 'socio']],
@@ -71,6 +72,10 @@
         <main class="p-6 md:p-10 space-y-7">
             @if (session('ok'))
                 <div class="bg-marca text-sobre-marca px-5 py-3 font-bold uppercase">{{ session('ok') }}</div>
+            @endif
+
+            @if (session('error'))
+                <div class="bg-peligro text-white px-5 py-3 font-bold uppercase">{{ session('error') }}</div>
             @endif
 
             @yield('contenido')

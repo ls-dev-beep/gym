@@ -11,6 +11,9 @@
                class="titulo border-2 border-borde text-suave text-lg px-5 py-2 hover:text-texto transition">Volver</a>
 
             @if ($puedeEditar)
+                <a href="{{ route('membresias.create', $socio) }}"
+                   class="titulo bg-marca text-sobre-marca text-lg px-5 py-2 hover:brightness-110 transition">Nueva membresía</a>
+
                 <a href="{{ route('socios.edit', $socio) }}"
                    class="titulo bg-marca text-sobre-marca text-lg px-5 py-2 hover:brightness-110 transition">Editar</a>
 
@@ -77,7 +80,8 @@
                     <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-borde last:border-b-0">
                         <span class="font-semibold">{{ $m->plan->nombre }}</span>
                         <span class="text-suave">{{ $m->fecha_inicio->format('d/m/Y') }} → {{ $m->fecha_fin->format('d/m/Y') }}</span>
-                        <span class="titulo text-sm {{ $m->estado === 'activa' ? 'text-marca' : 'text-suave' }}">{{ $m->estado }}</span>
+                        @php [$etiqueta, $clase] = $m->estadoVisible(); @endphp
+                        <span class="titulo text-sm {{ $clase }}">{{ $etiqueta }}</span>
                     </div>
                 @empty
                     <p class="px-5 py-8 text-suave">Este socio todavía no tiene membresías.</p>
