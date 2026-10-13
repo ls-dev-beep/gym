@@ -2,11 +2,62 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
-@source "../**/*.blade.php";
-@source "../**/*.js";
-@source "../**/*.vue";
+@source '../**/*.blade.php';
+@source '../**/*.js';
 
+/* ---------- Colores fijos del estilo "rudo" ---------- */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Anton', Impact, sans-serif;
+    --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif;
+
+    --color-fondo: #0a0a0a;
+    --color-menu: #000000;
+    --color-panel: #141414;
+    --color-borde: #2a2a2a;
+    --color-texto: #f5f5f5;
+    --color-suave: #9a9a9a;
+    --color-peligro: #ff4d4d;
+}
+
+/* ---------- Color de marca: cambia según el tema del gym ---------- */
+@theme inline {
+    --color-marca: var(--marca);
+    --color-sobre-marca: var(--sobre-marca);
+}
+
+:root {                          /* amarillo (predeterminado) */
+    --marca: #ffd400;
+    --sobre-marca: #0a0a0a;
+}
+[data-tema='morado']  { --marca: #8b2cf5; --sobre-marca: #ffffff; }
+[data-tema='rojo']    { --marca: #ff2d2d; --sobre-marca: #ffffff; }
+[data-tema='naranja'] { --marca: #ff6a00; --sobre-marca: #0a0a0a; }
+[data-tema='verde']   { --marca: #39ff14; --sobre-marca: #0a0a0a; }
+
+/* ---------- Piezas reutilizables ---------- */
+@layer components {
+    .titulo {
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        font-weight: 400;
+    }
+
+    .franja {
+        height: 10px;
+        background: repeating-linear-gradient(-45deg, var(--marca) 0 12px, #0a0a0a 12px 24px);
+    }
+
+    .campo {
+        width: 100%;
+        background: var(--color-panel);
+        border: 2px solid #3a3a3a;
+        color: var(--color-texto);
+        padding: 0.75rem 0.875rem;
+        font-size: 1rem;
+    }
+    .campo:focus {
+        outline: none;
+        border-color: var(--marca);
+    }
 }

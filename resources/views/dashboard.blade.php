@@ -1,31 +1,54 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Panel · Gym</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="min-h-screen bg-slate-100">
-    <header class="bg-white shadow">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-            <span class="font-bold text-slate-800">Gym</span>
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button class="text-sm text-slate-600 hover:text-red-600">Cerrar sesión</button>
-            </form>
-        </div>
-    </header>
+@extends('layouts.panel')
 
-    <main class="max-w-5xl mx-auto px-4 py-8">
-        <div class="bg-white rounded-2xl shadow p-6">
-            <h1 class="text-xl font-semibold text-slate-800">¡Sesión iniciada correctamente!</h1>
-            <dl class="mt-4 space-y-1 text-slate-600">
-                <div><dt class="inline font-medium">Correo:</dt> <dd class="inline">{{ auth()->user()->correo }}</dd></div>
-                <div><dt class="inline font-medium">Rol:</dt> <dd class="inline">{{ auth()->user()->rol->nombre }}</dd></div>
-                <div><dt class="inline font-medium">Sucursal:</dt> <dd class="inline">{{ auth()->user()->sucursal?->nombre ?? 'Sin sucursal' }}</dd></div>
-            </dl>
+@section('titulo', 'Panel')
+
+@section('contenido')
+    <h1 class="titulo text-5xl">Panel</h1>
+    <div class="franja"></div>
+
+    @if ($stats)
+        <section class="grid gap-4 grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
+            <div class="bg-marca text-sobre-marca p-5">
+                <p class="text-sm font-bold uppercase">Socios activos</p>
+                <p class="titulo text-6xl">{{ $stats['socios'] }}</p>
+            </div>
+            <div class="bg-panel border-2 border-borde p-5">
+                <p class="text-sm font-semibold uppercase text-suave">Ingresos de hoy</p>
+                <p class="titulo text-6xl">${{ number_format($stats['ingresos'], 2) }}</p>
+            </div>
+            <div class="bg-panel border-2 border-borde p-5">
+                <p class="text-sm font-semibold uppercase text-suave">Asistencias hoy</p>
+                <p class="titulo text-6xl">{{ $stats['asistencias'] }}</p>
+            </div>
+            <div class="bg-panel border-2 border-borde p-5">
+                <p class="text-sm font-semibold uppercase text-suave">Membresías por vencer (7 días)</p>
+                <p class="titulo text-6xl text-marca">{{ $stats['por_vencer'] }}</p>
+            </div>
+        </section>
+
+        <section class="bg-panel border-2 border-borde">
+            <h2 class="titulo text-2xl px-5 py-4 border-b-2 border-borde">Últimos accesos</h2>
+
+            @forelse ($accesos as $a)
+                <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-borde last:border-b-0">
+                    <span class="font-semibold">{{ $a->socio->nombre }} {{ $a->socio->apellidos }}</span>
+                    <span class="text-suave">
+                        {{ $a->membresia?->plan?->nombre ?? 'Sin membresía' }} · {{ $a->entrada_en->format('d/m H:i') }}
+                    </span>
+                    @if ($a->permitido)
+                        <span class="titulo text-sm text-marca">Permitido</span>
+                    @else
+                        <span class="titulo text-sm text-peligro">Denegado</span>
+                    @endif
+                </div>
+            @empty
+                <p class="px-5 py-8 text-suave">Aún no hay accesos registrados.</p>
+            @endforelse
+        </section>
+    @else
+        <div class="bg-panel border-2 border-borde p-6">
+            <p class="titulo text-2xl">Bienvenido</p>
+            <p class="text-suave mt-1">{{ auth()->user()->correo }}</p>
         </div>
-    </main>
-</body>
-</html>
+    @endif
+@endsection
