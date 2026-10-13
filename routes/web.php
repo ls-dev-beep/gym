@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\AccesoController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\CredencialController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MembresiaController;
 use App\Http\Controllers\PagoController;
@@ -68,5 +70,13 @@ Route::middleware('auth')->group(function () {
     // Los reembolsos solo los hace el administrador
     Route::middleware('rol:administrador')->group(function () {
         Route::post('/pagos/{pago}/reembolsar', [PagoController::class, 'reembolsar'])->name('pagos.reembolsar');
+    });
+
+    // ---------- Control de acceso y credencial ----------
+    Route::middleware('rol:administrador,recepcion')->group(function () {
+        Route::get('/acceso', [AccesoController::class, 'index'])->name('acceso.index');
+        Route::post('/acceso', [AccesoController::class, 'registrar'])->name('acceso.registrar');
+        Route::post('/socios/{socio}/entrada', [AccesoController::class, 'manual'])->name('acceso.manual');
+        Route::get('/socios/{socio}/credencial', [CredencialController::class, 'show'])->name('socios.credencial');
     });
 });

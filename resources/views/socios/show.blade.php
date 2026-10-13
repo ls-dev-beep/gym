@@ -11,6 +11,16 @@
                class="titulo border-2 border-borde text-suave text-lg px-5 py-2 hover:text-texto transition">Volver</a>
 
             @if ($puedeEditar)
+                <a href="{{ route('socios.credencial', $socio) }}" target="_blank"
+                   class="titulo border-2 border-borde text-suave text-lg px-5 py-2 hover:text-texto transition">Credencial</a>
+
+                <form method="POST" action="{{ route('acceso.manual', $socio) }}">
+                    @csrf
+                    <button class="titulo border-2 border-marca text-marca text-lg px-5 py-2 hover:bg-marca hover:text-sobre-marca transition cursor-pointer">
+                        Registrar entrada
+                    </button>
+                </form>
+
                 <a href="{{ route('membresias.create', $socio) }}"
                    class="titulo bg-marca text-sobre-marca text-lg px-5 py-2 hover:brightness-110 transition">Nueva membresía</a>
 
