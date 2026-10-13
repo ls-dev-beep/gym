@@ -22,6 +22,7 @@
         ['Rutinas',           'rutinas.index',    ['administrador', 'entrenador', 'socio']],
         ['Inventario',        'inventario.index', ['administrador', 'recepcion']],
         ['Reportes',          'reportes.index',   ['administrador']],
+        ['Instructores',      'instructores.index', ['administrador']],
         ['Usuarios',          'usuarios.index',   ['administrador']],
     ];
 @endphp

@@ -4,11 +4,13 @@ use App\Http\Controllers\AccesoController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CredencialController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\InstructorController;
 use App\Http\Controllers\MembresiaController;
 use App\Http\Controllers\PagoController;
 use App\Http\Controllers\PlanController;
 use App\Http\Controllers\QuioscoController;
 use App\Http\Controllers\SocioController;
+use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -88,5 +90,22 @@ Route::middleware('auth')->group(function () {
         Route::post('/entrada/validar', [QuioscoController::class, 'validar'])
             ->middleware('throttle:60,1')
             ->name('quiosco.validar');
+    });
+
+    // ---------- Usuarios e instructores (solo administrador) ----------
+    Route::middleware('rol:administrador')->group(function () {
+        Route::get('/usuarios', [UsuarioController::class, 'index'])->name('usuarios.index');
+        Route::get('/usuarios/crear', [UsuarioController::class, 'create'])->name('usuarios.create');
+        Route::post('/usuarios', [UsuarioController::class, 'store'])->name('usuarios.store');
+        Route::get('/usuarios/{usuario}/editar', [UsuarioController::class, 'edit'])->name('usuarios.edit');
+        Route::put('/usuarios/{usuario}', [UsuarioController::class, 'update'])->name('usuarios.update');
+        Route::patch('/usuarios/{usuario}/estado', [UsuarioController::class, 'cambiarEstado'])->name('usuarios.estado');
+
+        Route::get('/instructores', [InstructorController::class, 'index'])->name('instructores.index');
+        Route::get('/instructores/crear', [InstructorController::class, 'create'])->name('instructores.create');
+        Route::post('/instructores', [InstructorController::class, 'store'])->name('instructores.store');
+        Route::get('/instructores/{instructor}/editar', [InstructorController::class, 'edit'])->name('instructores.edit');
+        Route::put('/instructores/{instructor}', [InstructorController::class, 'update'])->name('instructores.update');
+        Route::patch('/instructores/{instructor}/estado', [InstructorController::class, 'cambiarEstado'])->name('instructores.estado');
     });
 });

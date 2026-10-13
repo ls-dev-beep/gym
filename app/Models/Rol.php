@@ -17,4 +17,12 @@ class Rol extends Model
     {
         return $this->hasMany(Usuario::class, 'rol_id');
     }
+
+    public function etiqueta(): string
+    {
+        return match ($this->nombre) {
+            'recepcion' => 'Recepción',
+            default => ucfirst($this->nombre),
+        };
+    }
 }
