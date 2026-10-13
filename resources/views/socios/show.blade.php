@@ -88,6 +88,32 @@
                 @endforelse
             </section>
 
+            {{-- Pagos --}}
+            <section class="bg-panel border-2 border-borde">
+                <div class="flex items-center justify-between px-5 py-4 border-b-2 border-borde">
+                    <h2 class="titulo text-2xl">Pagos recientes</h2>
+                    @if ($puedeEditar)
+                        <a href="{{ route('pagos.index', ['q' => $socio->codigo]) }}"
+                           class="text-sm font-semibold uppercase text-marca hover:underline">Ver todos</a>
+                    @endif
+                </div>
+                @forelse ($socio->pagos as $p)
+                    @php [$etiquetaPago, $clasePago] = $p->estadoVisible(); @endphp
+                    <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-borde last:border-b-0">
+                        <span class="text-suave">{{ $p->pagado_en->format('d/m/Y H:i') }}</span>
+                        <span>{{ $p->concepto() }}</span>
+                        @if ($puedeEditar)
+                            <a href="{{ route('pagos.show', $p) }}" class="font-semibold hover:text-marca">${{ number_format($p->monto, 2) }}</a>
+                        @else
+                            <span class="font-semibold">${{ number_format($p->monto, 2) }}</span>
+                        @endif
+                        <span class="titulo text-sm {{ $clasePago }}">{{ $etiquetaPago }}</span>
+                    </div>
+                @empty
+                    <p class="px-5 py-8 text-suave">Sin pagos registrados.</p>
+                @endforelse
+            </section>
+
             {{-- Últimos accesos --}}
             <section class="bg-panel border-2 border-borde">
                 <h2 class="titulo text-2xl px-5 py-4 border-b-2 border-borde">Últimos accesos</h2>

@@ -83,6 +83,7 @@ class SocioController extends Controller
             'membresias' => fn ($m) => $m->orderByDesc('fecha_fin'),
             'membresias.plan',
             'asistencias' => fn ($a) => $a->latest('entrada_en')->limit(5),
+            'pagos' => fn ($p) => $p->with('membresia.plan')->latest('pagado_en')->limit(5),
         ]);
 
         return view('socios.show', [

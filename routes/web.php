@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MembresiaController;
+use App\Http\Controllers\PagoController;
 use App\Http\Controllers\PlanController;
 use App\Http\Controllers\SocioController;
 use Illuminate\Support\Facades\Route;
@@ -52,5 +53,20 @@ Route::middleware('auth')->group(function () {
         Route::get('/socios/{socio}/membresias/crear', [MembresiaController::class, 'create'])->name('membresias.create');
         Route::post('/socios/{socio}/membresias', [MembresiaController::class, 'store'])->name('membresias.store');
         Route::patch('/membresias/{membresia}/cancelar', [MembresiaController::class, 'cancelar'])->name('membresias.cancelar');
+    });
+
+    // ---------- Pagos ----------
+    Route::middleware('rol:administrador,recepcion')->group(function () {
+        Route::get('/pagos', [PagoController::class, 'index'])->name('pagos.index');
+        Route::get('/pagos/corte', [PagoController::class, 'corte'])->name('pagos.corte');
+        Route::get('/pagos/{pago}', [PagoController::class, 'show'])->name('pagos.show');
+        Route::get('/pagos/{pago}/recibo', [PagoController::class, 'recibo'])->name('pagos.recibo');
+        Route::post('/pagos/{pago}/cobrar', [PagoController::class, 'cobrar'])->name('pagos.cobrar');
+        Route::patch('/pagos/{pago}/cancelar', [PagoController::class, 'cancelar'])->name('pagos.cancelar');
+    });
+
+    // Los reembolsos solo los hace el administrador
+    Route::middleware('rol:administrador')->group(function () {
+        Route::post('/pagos/{pago}/reembolsar', [PagoController::class, 'reembolsar'])->name('pagos.reembolsar');
     });
 });
