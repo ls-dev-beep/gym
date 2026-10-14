@@ -10,19 +10,19 @@
         <section class="grid gap-4 grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
             <div class="bg-marca text-sobre-marca p-5">
                 <p class="text-sm font-bold uppercase">Socios activos</p>
-                <p class="titulo text-6xl">{{ $stats['socios'] }}</p>
+                <p class="titulo text-4xl md:text-6xl break-words">{{ $stats['socios'] }}</p>
             </div>
             <div class="bg-panel border-2 border-borde p-5">
                 <p class="text-sm font-semibold uppercase text-suave">Ingresos de hoy</p>
-                <p class="titulo text-6xl">${{ number_format($stats['ingresos'], 2) }}</p>
+                <p class="titulo text-3xl md:text-5xl break-words">${{ number_format($stats['ingresos'], 2) }}</p>
             </div>
             <div class="bg-panel border-2 border-borde p-5">
                 <p class="text-sm font-semibold uppercase text-suave">Asistencias hoy</p>
-                <p class="titulo text-6xl">{{ $stats['asistencias'] }}</p>
+                <p class="titulo text-4xl md:text-6xl break-words">{{ $stats['asistencias'] }}</p>
             </div>
             <div class="bg-panel border-2 border-borde p-5">
                 <p class="text-sm font-semibold uppercase text-suave">Membresías por vencer (7 días)</p>
-                <p class="titulo text-6xl text-marca">{{ $stats['por_vencer'] }}</p>
+                <p class="titulo text-4xl md:text-6xl break-words text-marca">{{ $stats['por_vencer'] }}</p>
             </div>
         </section>
 
