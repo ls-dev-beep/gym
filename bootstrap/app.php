@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
        $middleware->alias([
            'rol' => \App\Http\Middleware\EnsureRole::class,
        ]);
+       $middleware->appendToGroup('web', \App\Http\Middleware\PreventBackHistory::class);
    })
     ->withExceptions(function (Exceptions $exceptions) {
         //
