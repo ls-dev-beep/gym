@@ -14,6 +14,8 @@ use App\Http\Controllers\PlanController;
 use App\Http\Controllers\ReservacionController;
 use App\Http\Controllers\SesionClaseController;
 use App\Http\Controllers\QuioscoController;
+use App\Http\Controllers\ReporteController;
+use App\Http\Controllers\RutinaController;
 use App\Http\Controllers\SocioController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\VentaController;
@@ -160,6 +162,13 @@ Route::middleware('rol:administrador,entrenador')->prefix('ejercicios')->name('e
     Route::put('/{ejercicio}', [EjercicioController::class, 'update'])->name('update');
     Route::delete('/{ejercicio}', [EjercicioController::class, 'destroy'])->name('destroy');
 });
+
+Route::middleware('rol:administrador,entrenador')->prefix('rutinas')->name('rutinas.')->group(function () {
+    Route::get('/', [RutinaController::class, 'index'])->name('index');
+    Route::get('/crear', [RutinaController::class, 'create'])->name('create');
+    Route::post('/', [RutinaController::class, 'store'])->name('store');
+});
+Route::middleware('rol:administrador')->get('/reportes', [ReporteController::class, 'index'])->name('reportes.index');
 
 Route::middleware('rol:administrador,recepcion,entrenador')->group(function () {
         Route::get('/clases', [SesionClaseController::class, 'index'])->name('clases.index');
