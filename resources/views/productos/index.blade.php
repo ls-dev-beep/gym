@@ -1,26 +1,45 @@
 @extends('layouts.panel')
 
+@section('titulo', 'Productos')
+
 @section('contenido')
-<div class="max-w-6xl mx-auto p-4">
-    <div class="flex items-center justify-between mb-4">
-        <h1 class="text-2xl font-bold">Productos</h1>
-        <a href="{{ route('productos.create') }}" class="px-3 py-2 bg-blue-600 text-white rounded">Nuevo producto</a>
+    <div class="flex flex-wrap items-center justify-between gap-4">
+        <h1 class="titulo text-5xl">Productos</h1>
+        <a href="{{ route('productos.create') }}" class="titulo bg-marca text-sobre-marca text-xl px-6 py-3 hover:brightness-110 transition">Nuevo producto</a>
     </div>
-    @if(session('ok'))<div class="mb-3 p-2 bg-green-100 rounded">{{ session('ok') }}</div>@endif
-    <table class="w-full border">
-        <thead><tr class="bg-gray-100"><th class="p-2">Nombre</th><th>SKU</th><th>Precio</th><th>Stock</th><th>Activo</th><th></th></tr></thead>
-        <tbody>
-        @foreach($productos as $p)
-            <tr class="border-t">
-                <td class="p-2">{{ $p->nombre }}</td>
-                <td class="p-2">{{ $p->sku }}</td>
-                <td class="p-2">${{ number_format($p->precio,2) }}</td>
-                <td class="p-2">{{ $p->stock }} (min {{ $p->stock_minimo }})</td>
-                <td class="p-2">{{ $p->activo ? 'Si' : 'No' }}</td>
-                <td class="p-2"><a href="{{ route('productos.edit',$p) }}">Editar</a></td>
-            </tr>
-        @endforeach
-        </tbody>
-    </table>
-</div>
+
+    <div class="franja"></div>
+
+    @if(session('ok'))<div class="mb-4 p-3 bg-panel border-2 border-borde text-marca">{{ session('ok') }}</div>@endif
+
+    <div class="bg-panel border-2 border-borde overflow-x-auto">
+        <table class="w-full text-left">
+            <thead class="text-xs uppercase text-suave border-b-2 border-borde">
+                <tr>
+                    <th class="px-5 py-3">Producto</th>
+                    <th class="px-5 py-3">SKU</th>
+                    <th class="px-5 py-3">Precio</th>
+                    <th class="px-5 py-3">Stock</th>
+                    <th class="px-5 py-3">Estado</th>
+                    <th class="px-5 py-3"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse ($productos as $p)
+                    <tr class="border-b border-borde last:border-b-0 hover:bg-fondo">
+                        <td class="px-5 py-3 font-semibold">{{ $p->nombre }}</td>
+                        <td class="px-5 py-3 text-suave">{{ $p->sku }}</td>
+                        <td class="px-5 py-3 titulo text-xl">${{ number_format($p->precio, 2) }}</td>
+                        <td class="px-5 py-3 text-suave">{{ $p->stock }} (min {{ $p->stock_minimo }})</td>
+                        <td class="px-5 py-3">{{ $p->activo ? 'Activo' : 'Inactivo' }}</td>
+                        <td class="px-5 py-3">
+                            <a href="{{ route('productos.edit', $p) }}" class="text-marca hover:underline">Editar</a>
+                        </td>
+                    </tr>
+                @empty
+                    <tr><td class="px-5 py-6 text-suave" colspan="6">Sin productos.</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
 @endsection
