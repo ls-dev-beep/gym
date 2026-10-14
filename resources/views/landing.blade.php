@@ -28,7 +28,7 @@
             <p class="mt-4 text-suave text-lg">{{ \App\Models\LandingSetting::get('hero_subtitulo', 'Transforma tu cuerpo y tu disciplina.') }}</p>
             <a href="{{ route('login') }}" class="inline-block mt-6 titulo bg-marca text-sobre-marca px-6 py-3 text-xl hover:brightness-110 transition">Comenzar</a>
         </div>
-        <div class="carousel bg-panel border-2 border-borde" id="carousel" style="height: 360px;">
+        <div class="carousel bg-panel border-2 border-borde" id="carousel" style="height: 480px;">
             <div class="carousel-track" id="track">
                 @forelse ($carrusel as $img)
                     <div class="carousel-slide"><img src="{{ asset('storage/'.$img->path) }}" class="w-full h-full object-contain"></div>
