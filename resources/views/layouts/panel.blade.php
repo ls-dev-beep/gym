@@ -33,7 +33,7 @@
 <div class="flex h-screen overflow-hidden">
     {{-- Menú lateral --}}
     <aside id="sidebar"
-           class="fixed inset-y-0 left-0 z-30 w-64 -translate-x-full bg-menu border-r-2 border-borde py-7 transition-transform md:static md:translate-x-0 overflow-y-auto">
+           class="fixed inset-y-0 left-0 z-30 w-64 -translate-x-full bg-menu border-r-2 border-borde py-7 transition-transform md:static md:translate-x-0 md:h-screen md:overflow-y-auto overflow-y-auto">
         <div class="titulo text-3xl text-marca px-6 pb-7">{{ config('gym.nombre') }}</div>
 
         <nav class="flex flex-col gap-0.5">
@@ -55,7 +55,7 @@
         </nav>
     </aside>
 
-    <div class="flex-1 flex flex-col min-w-0">
+    <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
         {{-- Barra superior --}}
         <header class="bg-panel border-b-2 border-borde h-14 flex items-center justify-between px-4">
             <button id="btn-menu" type="button" class="md:hidden text-texto text-2xl leading-none" aria-label="Abrir menú">☰</button>
