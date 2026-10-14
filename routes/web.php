@@ -31,7 +31,8 @@ Route::get('/', function () {
     if (auth()->check()) {
         return redirect()->route('dashboard');
     }
-    return view('landing');
+    $planes = \App\Models\Plan::where('activo', true)->orderBy('precio')->get();
+    return view('landing', compact('planes'));
 });
 
 Route::middleware('guest')->group(function () {
