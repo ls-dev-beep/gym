@@ -31,7 +31,7 @@
         <div class="carousel bg-panel border-2 border-borde" id="carousel" style="height: 480px;">
             <div class="carousel-track" id="track">
                 @forelse ($carrusel as $img)
-                    <div class="carousel-slide"><img src="{{ asset('storage/'.$img->path) }}" class="w-full h-full object-contain"></div>
+                    <div class="carousel-slide flex items-center justify-center"><img src="{{ asset('storage/'.$img->path) }}" class="max-w-full max-h-full object-contain"></div>
                 @empty
                     <div class="carousel-slide flex items-center justify-center"><span class="text-suave">Agrega imágenes desde el panel</span></div>
                 @endforelse
