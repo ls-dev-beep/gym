@@ -8,6 +8,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InstructorController;
 use App\Http\Controllers\MembresiaController;
 use App\Http\Controllers\PagoController;
+use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\PlanController;
 use App\Http\Controllers\ReservacionController;
 use App\Http\Controllers\SesionClaseController;
@@ -132,7 +133,17 @@ Route::middleware('auth')->group(function () {
     });
 
     // ---------- Clases: agenda y asistencia (tambien el entrenador) ----------
-    Route::middleware('rol:administrador,recepcion,entrenador')->group(function () {
+    // ---------- Productos (administrador y recepcion) ----------
+Route::middleware('rol:administrador,recepcion')->prefix('productos')->name('productos.')->group(function () {
+        Route::get('/', [ProductoController::class, 'index'])->name('index');
+        Route::get('/crear', [ProductoController::class, 'create'])->name('create');
+        Route::post('/', [ProductoController::class, 'store'])->name('store');
+        Route::get('/{producto}/editar', [ProductoController::class, 'edit'])->name('edit');
+        Route::put('/{producto}', [ProductoController::class, 'update'])->name('update');
+        Route::patch('/{producto}/estado', [ProductoController::class, 'cambiarEstado'])->name('estado');
+});
+
+Route::middleware('rol:administrador,recepcion,entrenador')->group(function () {
         Route::get('/clases', [SesionClaseController::class, 'index'])->name('clases.index');
         Route::get('/clases/sesiones/{sesion}', [SesionClaseController::class, 'show'])
             ->whereNumber('sesion')->name('clases.sesiones.show');
