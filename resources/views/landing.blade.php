@@ -34,9 +34,9 @@
 
     <section class="max-w-6xl mx-auto p-6">
         <h2 class="titulo text-3xl mb-3">Galería</h2>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+        <div class="columns-2 md:columns-4 gap-2 space-y-2">
             @forelse ($galeria as $img)
-                <div class="bg-panel border-2 border-borde h-32 overflow-hidden"><img src="{{ asset('storage/'.$img->path) }}" class="w-full h-full object-contain"></div>
+                <div class="break-inside-avoid bg-panel border-2 border-borde overflow-hidden mb-2"><img src="{{ asset('storage/'.$img->path) }}" class="w-full h-auto"></div>
             @empty
                 <div class="bg-panel border-2 border-borde h-32 flex items-center justify-center text-suave col-span-4">Agrega imágenes desde el panel</div>
             @endforelse
