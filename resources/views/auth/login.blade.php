@@ -18,7 +18,9 @@
 
         {{-- Formulario --}}
         <div class="flex-1 basis-[24rem] flex items-center justify-center p-8">
-            <form method="POST" action="{{ route('login') }}" class="w-full max-w-sm space-y-5">
+            <div class="w-full max-w-sm space-y-5">
+                <a href="{{ url('/') }}" class="titulo text-sm text-suave hover:text-marca">← Volver al sitio</a>
+                <form method="POST" action="{{ route('login') }}" class="space-y-5">
                 @csrf
                 <h2 class="titulo text-4xl">Iniciar sesión</h2>
 
