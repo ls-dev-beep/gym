@@ -158,6 +158,7 @@ class MembresiaController extends Controller
                     'metodo' => $datos['metodo'] ?? 'efectivo',
                     'estado' => $datos['cobro'],
                     'referencia' => $datos['referencia'] ?? null,
+                    'pagado_en' => $datos['cobro'] === 'pagado' ? now() : null,
                 ]);
             }
         });
