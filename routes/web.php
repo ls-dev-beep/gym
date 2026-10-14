@@ -28,9 +28,10 @@ Route::get('/', function () {
     if (! \App\Models\Usuario::exists()) {
         return redirect()->route('setup');
     }
-    return auth()->check()
-        ? redirect()->route('dashboard')
-        : redirect()->route('login');
+    if (auth()->check()) {
+        return redirect()->route('dashboard');
+    }
+    return view('landing');
 });
 
 Route::middleware('guest')->group(function () {
