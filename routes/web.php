@@ -8,6 +8,7 @@ use App\Http\Controllers\EjercicioController;
 use App\Http\Controllers\CredencialController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InstructorController;
+use App\Http\Controllers\LandingImagenController;
 use App\Http\Controllers\InventarioController;
 use App\Http\Controllers\MembresiaController;
 use App\Http\Controllers\PagoController;
@@ -32,7 +33,9 @@ Route::get('/', function () {
         return redirect()->route('dashboard');
     }
     $planes = \App\Models\Plan::where('activo', true)->orderBy('precio')->get();
-    return view('landing', compact('planes'));
+    $carrusel = \App\Models\LandingImagen::where('seccion', 'carrusel')->where('activo', true)->orderBy('orden')->get();
+    $galeria = \App\Models\LandingImagen::where('seccion', 'galeria')->where('activo', true)->orderBy('orden')->get();
+    return view('landing', compact('planes', 'carrusel', 'galeria'));
 });
 
 Route::middleware('guest')->group(function () {
@@ -151,6 +154,13 @@ Route::middleware('auth')->group(function () {
 
     // ---------- Clases: agenda y asistencia (tambien el entrenador) ----------
     // ---------- Productos (administrador y recepcion) ----------
+
+Route::middleware('rol:administrador')->prefix('landing-imagenes')->name('landing_imagenes.')->group(function () {
+    Route::get('/', [LandingImagenController::class, 'index'])->name('index');
+    Route::post('/', [LandingImagenController::class, 'store'])->name('store');
+    Route::patch('/{imagen}', [LandingImagenController::class, 'update'])->name('update');
+    Route::delete('/{imagen}', [LandingImagenController::class, 'destroy'])->name('destroy');
+});
 
 Route::middleware('rol:administrador,recepcion')->prefix('activos')->name('activos.')->group(function () {
     Route::get('/', [ActivoController::class, 'index'])->name('index');

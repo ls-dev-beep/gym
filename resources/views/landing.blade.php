@@ -23,9 +23,11 @@
         </div>
         <div class="carousel bg-panel border-2 border-borde" id="carousel" style="height: 360px;">
             <div class="carousel-track" id="track">
-                <div class="carousel-slide flex items-center justify-center"><span class="text-suave">Imagen 1</span></div>
-                <div class="carousel-slide flex items-center justify-center"><span class="text-suave">Imagen 2</span></div>
-                <div class="carousel-slide flex items-center justify-center"><span class="text-suave">Imagen 3</span></div>
+                @forelse ($carrusel as $img)
+                    <div class="carousel-slide"><img src="{{ asset('storage/'.$img->path) }}" class="w-full h-full object-cover"></div>
+                @empty
+                    <div class="carousel-slide flex items-center justify-center"><span class="text-suave">Agrega imágenes desde el panel</span></div>
+                @endforelse
             </div>
         </div>
     </section>
@@ -33,10 +35,11 @@
     <section class="max-w-6xl mx-auto p-6">
         <h2 class="titulo text-3xl mb-3">Galería</h2>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
-            <div class="bg-panel border-2 border-borde h-32 flex items-center justify-center text-suave">Foto</div>
-            <div class="bg-panel border-2 border-borde h-32 flex items-center justify-center text-suave">Foto</div>
-            <div class="bg-panel border-2 border-borde h-32 flex items-center justify-center text-suave">Foto</div>
-            <div class="bg-panel border-2 border-borde h-32 flex items-center justify-center text-suave">Foto</div>
+            @forelse ($galeria as $img)
+                <div class="bg-panel border-2 border-borde h-32 overflow-hidden"><img src="{{ asset('storage/'.$img->path) }}" class="w-full h-full object-cover"></div>
+            @empty
+                <div class="bg-panel border-2 border-borde h-32 flex items-center justify-center text-suave col-span-4">Agrega imágenes desde el panel</div>
+            @endforelse
         </div>
     </section>
 

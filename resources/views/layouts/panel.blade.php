@@ -24,6 +24,7 @@
         ['Productos',         'productos.index',  ['administrador', 'recepcion']],
         ['Ventas',            'ventas.index',     ['administrador', 'recepcion']],
         ['Activos',           'activos.index',    ['administrador', 'recepcion']],
+        ['Landing',           'landing_imagenes.index', ['administrador']],
         ['Reportes',          'reportes.index',   ['administrador']],
         ['Instructores',      'instructores.index', ['administrador']],
         ['Usuarios',          'usuarios.index',   ['administrador']],
