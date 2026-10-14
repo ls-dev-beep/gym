@@ -30,7 +30,7 @@
     ];
 @endphp
 
-<div class="flex min-h-screen">
+<div class="flex h-screen overflow-hidden">
     {{-- Menú lateral --}}
     <aside id="sidebar"
            class="fixed inset-y-0 left-0 z-30 w-64 -translate-x-full bg-menu border-r-2 border-borde py-7 transition-transform md:static md:translate-x-0 overflow-y-auto">
@@ -73,7 +73,7 @@
         </header>
 
         {{-- Contenido de cada pantalla --}}
-        <main class="p-6 md:p-10 space-y-7">
+        <main class="flex-1 overflow-y-auto p-6 md:p-10 space-y-7">
             @if (session('ok'))
                 <div class="bg-marca text-sobre-marca px-5 py-3 font-bold uppercase">{{ session('ok') }}</div>
             @endif
