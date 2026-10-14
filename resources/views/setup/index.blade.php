@@ -10,17 +10,14 @@
         <p class="text-suave">Configura la sucursal y el usuario administrador para comenzar.</p>
         <form method="POST" action="{{ route('setup.store') }}" class="space-y-4">
             @csrf
-            @foreach ([
-                ['sucursal', 'Sucursal *', 'text'],
-                ['nombre', 'Nombre admin *', 'text'],
-                ['apellidos', 'Apellidos', 'text'],
-                ['correo', 'Correo *', 'email'],
-            ] as [$n, $l, $t])
-                <div>
-                    <label class="block text-xs font-semibold uppercase text-suave mb-1.5">{{ $l }}</label>
-                    <input type="{{ $t }}" name="{{ $n }}" class="campo" required="{{ in_array($n, ['sucursal','nombre','correo']) ? 'required' : '' }}">
-                </div>
-            @endforeach
+            <div>
+                <label class="block text-xs font-semibold uppercase text-suave mb-1.5">Sucursal *</label>
+                <input type="text" name="sucursal" required class="campo">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold uppercase text-suave mb-1.5">Correo *</label>
+                <input type="email" name="correo" required class="campo">
+            </div>
             <div>
                 <label class="block text-xs font-semibold uppercase text-suave mb-1.5">Contraseña *</label>
                 <input type="password" name="password" required class="campo">

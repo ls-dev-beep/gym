@@ -27,8 +27,6 @@ class SetupController extends Controller
 
         $datos = $request->validate([
             'sucursal' => ['required', 'string', 'max:100'],
-            'nombre' => ['required', 'string', 'max:60'],
-            'apellidos' => ['nullable', 'string', 'max:60'],
             'correo' => ['required', 'email', 'max:120', 'unique:usuarios,correo'],
             'password' => ['required', 'string', 'min:6', 'confirmed'],
         ]);
@@ -43,10 +41,8 @@ class SetupController extends Controller
             Usuario::create([
                 'sucursal_id' => $sucursal->id,
                 'rol_id' => $rol->id,
-                'nombre' => $datos['nombre'],
-                'apellidos' => $datos['apellidos'] ?? '',
                 'correo' => $datos['correo'],
-                'password' => Hash::make($datos['password']),
+                'password_hash' => Hash::make($datos['password']),
                 'activo' => true,
             ]);
         });
