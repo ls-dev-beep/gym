@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-tema="{{ config('gym.tema') }}">
+<html lang="es" data-tema="{{ \App\Models\LandingSetting::get('tema', config('gym.tema')) }}">
 <head>
     @include('partials.cabecera')
     <title>@yield('titulo', 'Panel') · {{ config('gym.nombre') }}</title>

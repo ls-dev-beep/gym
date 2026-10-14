@@ -10,6 +10,14 @@
     <form method="POST" action="{{ route('landing_settings.update') }}" class="bg-panel border-2 border-borde p-6 space-y-4 mb-6">
         @csrf @method('PATCH')
         <h2 class="titulo text-2xl">Textos del landing</h2>
+        <div>
+            <label class="block text-xs font-semibold uppercase text-suave mb-1.5">Tema de color</label>
+            <select name="tema" class="campo">
+                @foreach (['amarillo','morado','rojo','naranja','verde'] as $t)
+                    <option value="{{ $t }}" @selected(\App\Models\LandingSetting::get('tema', config('gym.tema')) === $t)>{{ ucfirst($t) }}</option>
+                @endforeach
+            </select>
+        </div>
         <div class="grid gap-4 md:grid-cols-2">
             @foreach ([
                 ['hero_titulo', 'Título hero', \App\Models\LandingSetting::get('hero_titulo', config('gym.nombre'))],

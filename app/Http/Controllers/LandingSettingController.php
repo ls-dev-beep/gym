@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 class LandingSettingController extends Controller
 {
-    private const KEYS = ['hero_titulo','hero_subtitulo','direccion','telefono','correo','horario','footer'];
+    private const KEYS = ['tema','hero_titulo','hero_subtitulo','direccion','telefono','correo','horario','footer'];
 
     public function update(Request $request): RedirectResponse
     {
