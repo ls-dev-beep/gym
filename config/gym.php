@@ -6,6 +6,6 @@ return [
     'nombre' => env('GYM_NOMBRE', 'Iron Gym'),
 
     // Tema de color: amarillo, morado, rojo, naranja o verde. Se cambia en .env (GYM_TEMA)
-    'tema' => env('GYM_TEMA', 'amarillo'),
+    'tema' => env('GYM_TEMA', 'amarillo',),
 
 ];

@@ -2,12 +2,15 @@
 
 use App\Http\Controllers\AccesoController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\ClaseController;
 use App\Http\Controllers\CredencialController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InstructorController;
 use App\Http\Controllers\MembresiaController;
 use App\Http\Controllers\PagoController;
 use App\Http\Controllers\PlanController;
+use App\Http\Controllers\ReservacionController;
+use App\Http\Controllers\SesionClaseController;
 use App\Http\Controllers\QuioscoController;
 use App\Http\Controllers\SocioController;
 use App\Http\Controllers\UsuarioController;
@@ -107,5 +110,33 @@ Route::middleware('auth')->group(function () {
         Route::get('/instructores/{instructor}/editar', [InstructorController::class, 'edit'])->name('instructores.edit');
         Route::put('/instructores/{instructor}', [InstructorController::class, 'update'])->name('instructores.update');
         Route::patch('/instructores/{instructor}/estado', [InstructorController::class, 'cambiarEstado'])->name('instructores.estado');
+    });
+
+    // ---------- Clases: catalogo de tipos (solo administrador) ----------
+    Route::middleware('rol:administrador')->prefix('clases/tipos')->name('clases.tipos.')->group(function () {
+        Route::get('/', [ClaseController::class, 'index'])->name('index');
+        Route::get('/crear', [ClaseController::class, 'create'])->name('create');
+        Route::post('/', [ClaseController::class, 'store'])->name('store');
+        Route::get('/{clase}/editar', [ClaseController::class, 'edit'])->name('edit');
+        Route::put('/{clase}', [ClaseController::class, 'update'])->name('update');
+        Route::patch('/{clase}/estado', [ClaseController::class, 'cambiarEstado'])->name('estado');
+    });
+
+    // ---------- Clases: programar sesiones y reservar (administrador y recepcion) ----------
+    Route::middleware('rol:administrador,recepcion')->group(function () {
+        Route::get('/clases/sesiones/crear', [SesionClaseController::class, 'create'])->name('clases.sesiones.create');
+        Route::post('/clases/sesiones', [SesionClaseController::class, 'store'])->name('clases.sesiones.store');
+        Route::patch('/clases/sesiones/{sesion}/cancelar', [SesionClaseController::class, 'cancelar'])->name('clases.sesiones.cancelar');
+        Route::post('/clases/sesiones/{sesion}/reservar', [ReservacionController::class, 'store'])->name('clases.reservar');
+        Route::patch('/clases/reservaciones/{reservacion}/cancelar', [ReservacionController::class, 'cancelar'])->name('clases.reservaciones.cancelar');
+    });
+
+    // ---------- Clases: agenda y asistencia (tambien el entrenador) ----------
+    Route::middleware('rol:administrador,recepcion,entrenador')->group(function () {
+        Route::get('/clases', [SesionClaseController::class, 'index'])->name('clases.index');
+        Route::get('/clases/sesiones/{sesion}', [SesionClaseController::class, 'show'])
+            ->whereNumber('sesion')->name('clases.sesiones.show');
+        Route::patch('/clases/reservaciones/{reservacion}/asistencia', [ReservacionController::class, 'asistencia'])
+            ->name('clases.reservaciones.asistencia');
     });
 });

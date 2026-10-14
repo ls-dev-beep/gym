@@ -32,7 +32,8 @@
 [data-tema='morado']  { --marca: #8b2cf5; --sobre-marca: #ffffff; }
 [data-tema='rojo']    { --marca: #ff2d2d; --sobre-marca: #ffffff; }
 [data-tema='naranja'] { --marca: #ff6a00; --sobre-marca: #0a0a0a; }
-[data-tema='verde']   { --marca: #39ff14; --sobre-marca: #0a0a0a; }
+[data-tema='verde']   { --marca: #83FF17; --sobre-marca: #0a0a0a; }
+
 
 /* ---------- Piezas reutilizables ---------- */
 @layer components {

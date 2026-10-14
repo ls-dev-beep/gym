@@ -17,8 +17,13 @@ trait RestringeSucursal
 
     protected function restringirSucursal(Request $request, Socio $socio): void
     {
-        if ($this->limitadoASucursal($request) && (int) $request->user()->sucursal_id !== (int) $socio->sucursal_id) {
-            abort(403, 'Este socio pertenece a otra sucursal.');
+        $this->restringirSucursalId($request, $socio->sucursal_id, 'Este socio pertenece a otra sucursal.');
+    }
+
+    protected function restringirSucursalId(Request $request, int|string|null $sucursalId, string $mensaje = 'Este registro pertenece a otra sucursal.'): void
+    {
+        if ($this->limitadoASucursal($request) && (int) $request->user()->sucursal_id !== (int) $sucursalId) {
+            abort(403, $mensaje);
         }
     }
 }
