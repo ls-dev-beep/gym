@@ -92,5 +92,14 @@
         document.getElementById('sidebar').classList.toggle('-translate-x-full');
     });
 </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://npmcdn.com/flatpickr/dist/l10n/es.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            flatpickr('input[type="date"]', { locale: 'es', dateFormat: 'Y-m-d', allowInput: true });
+        });
+    </script>
 </body>
 </html>
