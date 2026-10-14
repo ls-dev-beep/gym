@@ -21,6 +21,7 @@
         ['Clases',            'clases.index',     ['administrador', 'recepcion', 'entrenador', 'socio']],
         ['Rutinas',           'rutinas.index',    ['administrador', 'entrenador', 'socio']],
         ['Productos',         'productos.index',  ['administrador', 'recepcion']],
+        ['Ventas',            'ventas.index',     ['administrador', 'recepcion']],
         ['Inventario',        'inventario.index', ['administrador', 'recepcion']],
         ['Reportes',          'reportes.index',   ['administrador']],
         ['Instructores',      'instructores.index', ['administrador']],

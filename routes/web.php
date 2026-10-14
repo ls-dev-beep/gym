@@ -15,6 +15,7 @@ use App\Http\Controllers\SesionClaseController;
 use App\Http\Controllers\QuioscoController;
 use App\Http\Controllers\SocioController;
 use App\Http\Controllers\UsuarioController;
+use App\Http\Controllers\VentaController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -141,6 +142,13 @@ Route::middleware('rol:administrador,recepcion')->prefix('productos')->name('pro
         Route::get('/{producto}/editar', [ProductoController::class, 'edit'])->name('edit');
         Route::put('/{producto}', [ProductoController::class, 'update'])->name('update');
         Route::patch('/{producto}/estado', [ProductoController::class, 'cambiarEstado'])->name('estado');
+});
+
+Route::middleware('rol:administrador,recepcion')->prefix('ventas')->name('ventas.')->group(function () {
+    Route::get('/', [VentaController::class, 'index'])->name('index');
+    Route::get('/crear', [VentaController::class, 'create'])->name('create');
+    Route::post('/', [VentaController::class, 'store'])->name('store');
+    Route::get('/{venta}', [VentaController::class, 'show'])->name('show');
 });
 
 Route::middleware('rol:administrador,recepcion,entrenador')->group(function () {
