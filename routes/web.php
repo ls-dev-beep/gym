@@ -18,15 +18,24 @@ use App\Http\Controllers\SesionClaseController;
 use App\Http\Controllers\QuioscoController;
 use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\RutinaController;
+use App\Http\Controllers\SetupController;
 use App\Http\Controllers\SocioController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\VentaController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
+    if (! \App\Models\Usuario::exists()) {
+        return redirect()->route('setup');
+    }
     return auth()->check()
         ? redirect()->route('dashboard')
         : redirect()->route('login');
+});
+
+Route::middleware('guest')->group(function () {
+    Route::get('/setup', [SetupController::class, 'show'])->name('setup');
+    Route::post('/setup', [SetupController::class, 'store'])->name('setup.store');
 });
 
 Route::middleware('guest')->group(function () {
