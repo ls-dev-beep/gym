@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AccesoController;
+use App\Http\Controllers\ActivoController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ClaseController;
 use App\Http\Controllers\EjercicioController;
@@ -141,6 +142,16 @@ Route::middleware('auth')->group(function () {
     // ---------- Productos (administrador y recepcion) ----------
 Route::middleware('rol:administrador,recepcion')->group(function () {
     Route::get('/inventario', [InventarioController::class, 'index'])->name('inventario.index');
+    Route::patch('/inventario/{producto}/stock', [InventarioController::class, 'ajustar'])->name('inventario.ajustar');
+});
+
+Route::middleware('rol:administrador,recepcion')->prefix('activos')->name('activos.')->group(function () {
+    Route::get('/', [ActivoController::class, 'index'])->name('index');
+    Route::get('/crear', [ActivoController::class, 'create'])->name('create');
+    Route::post('/', [ActivoController::class, 'store'])->name('store');
+});
+
+Route::middleware('rol:administrador,recepcion')->prefix('productos')->name('productos.')->group(function () {
     Route::patch('/inventario/{producto}/stock', [InventarioController::class, 'ajustar'])->name('inventario.ajustar');
 });
 Route::middleware('rol:administrador,recepcion')->prefix('productos')->name('productos.')->group(function () {

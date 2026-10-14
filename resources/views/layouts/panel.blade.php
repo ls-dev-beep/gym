@@ -24,6 +24,7 @@
         ['Productos',         'productos.index',  ['administrador', 'recepcion']],
         ['Ventas',            'ventas.index',     ['administrador', 'recepcion']],
         ['Inventario',        'inventario.index', ['administrador', 'recepcion']],
+        ['Activos',           'activos.index',    ['administrador', 'recepcion']],
         ['Reportes',          'reportes.index',   ['administrador']],
         ['Instructores',      'instructores.index', ['administrador']],
         ['Usuarios',          'usuarios.index',   ['administrador']],
