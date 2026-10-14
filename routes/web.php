@@ -151,9 +151,7 @@ Route::middleware('rol:administrador,recepcion')->prefix('activos')->name('activ
     Route::post('/', [ActivoController::class, 'store'])->name('store');
 });
 
-Route::middleware('rol:administrador,recepcion')->prefix('productos')->name('productos.')->group(function () {
-    Route::patch('/inventario/{producto}/stock', [InventarioController::class, 'ajustar'])->name('inventario.ajustar');
-});
+
 Route::middleware('rol:administrador,recepcion')->prefix('productos')->name('productos.')->group(function () {
         Route::get('/', [ProductoController::class, 'index'])->name('index');
         Route::get('/crear', [ProductoController::class, 'create'])->name('create');
