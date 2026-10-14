@@ -19,6 +19,7 @@
         ['Pagos',             'pagos.index',      ['administrador', 'recepcion']],
         ['Control de acceso', 'acceso.index',     ['administrador', 'recepcion']],
         ['Clases',            'clases.index',     ['administrador', 'recepcion', 'entrenador', 'socio']],
+        ['Ejercicios',        'ejercicios.index', ['administrador', 'entrenador']],
         ['Rutinas',           'rutinas.index',    ['administrador', 'entrenador', 'socio']],
         ['Productos',         'productos.index',  ['administrador', 'recepcion']],
         ['Ventas',            'ventas.index',     ['administrador', 'recepcion']],

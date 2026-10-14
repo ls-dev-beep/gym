@@ -3,6 +3,7 @@
 use App\Http\Controllers\AccesoController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ClaseController;
+use App\Http\Controllers\EjercicioController;
 use App\Http\Controllers\CredencialController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InstructorController;
@@ -149,6 +150,15 @@ Route::middleware('rol:administrador,recepcion')->prefix('ventas')->name('ventas
     Route::get('/crear', [VentaController::class, 'create'])->name('create');
     Route::post('/', [VentaController::class, 'store'])->name('store');
     Route::get('/{venta}', [VentaController::class, 'show'])->name('show');
+});
+
+Route::middleware('rol:administrador,entrenador')->prefix('ejercicios')->name('ejercicios.')->group(function () {
+    Route::get('/', [EjercicioController::class, 'index'])->name('index');
+    Route::get('/crear', [EjercicioController::class, 'create'])->name('create');
+    Route::post('/', [EjercicioController::class, 'store'])->name('store');
+    Route::get('/{ejercicio}/editar', [EjercicioController::class, 'edit'])->name('edit');
+    Route::put('/{ejercicio}', [EjercicioController::class, 'update'])->name('update');
+    Route::delete('/{ejercicio}', [EjercicioController::class, 'destroy'])->name('destroy');
 });
 
 Route::middleware('rol:administrador,recepcion,entrenador')->group(function () {
