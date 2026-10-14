@@ -15,7 +15,7 @@ class CodigoQr
         $renderer = new ImageRenderer(new RendererStyle($tamano, 1), new SvgImageBackEnd());
         $svg = (new Writer($renderer))->writeString($texto);
 
-        // Quita la declaracion <?xml ... ?> para poder incrustarlo en la pagina
-        return preg_replace('/^<\?xml[^>]*\?>\s*/', '', $svg);
+        // Quita la declaracion XML inicial para poder incrustarlo en la pagina
+        return preg_replace('/^<\?xml[^>]*\?' . '>\s*/', '', $svg);
     }
 }
