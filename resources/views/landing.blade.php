@@ -17,8 +17,8 @@
 
     <section class="max-w-6xl mx-auto p-6 grid md:grid-cols-2 gap-8 items-center">
         <div>
-            <h1 class="titulo text-7xl leading-none">{{ config('gym.nombre') }}</h1>
-            <p class="mt-4 text-suave text-lg">Transforma tu cuerpo y tu disciplina. Conoce nuestras instalaciones, planes y horarios.</p>
+            <h1 class="titulo text-7xl leading-none">{{ \App\Models\LandingSetting::get('hero_titulo', config('gym.nombre')) }}</h1>
+            <p class="mt-4 text-suave text-lg">{{ \App\Models\LandingSetting::get('hero_subtitulo', 'Transforma tu cuerpo y tu disciplina.') }}</p>
             <a href="{{ route('login') }}" class="inline-block mt-6 titulo bg-marca text-sobre-marca px-6 py-3 text-xl hover:brightness-110 transition">Comenzar</a>
         </div>
         <div class="carousel bg-panel border-2 border-borde" id="carousel" style="height: 360px;">
@@ -61,17 +61,17 @@
     <section class="max-w-6xl mx-auto p-6 grid md:grid-cols-2 gap-6">
         <div class="bg-panel border-2 border-borde p-6">
             <h2 class="titulo text-2xl mb-3">Ubicación</h2>
-            <p class="text-suave">{{ config('gym.direccion') ?: 'Dirección pendiente' }}</p>
-            <p class="text-suave">Tel: {{ config('gym.telefono') ?: '-' }}</p>
-            <p class="text-suave">Email: {{ config('gym.correo') ?: '-' }}</p>
-            <p class="text-suave">Horario: {{ config('gym.horario') ?: '-' }}</p>
+            <p class="text-suave">{{ \App\Models\LandingSetting::get('direccion', config('gym.direccion')) ?: 'Dirección pendiente' }}</p>
+            <p class="text-suave">Tel: {{ \App\Models\LandingSetting::get('telefono', config('gym.telefono')) ?: '-' }}</p>
+            <p class="text-suave">Email: {{ \App\Models\LandingSetting::get('correo', config('gym.correo')) ?: '-' }}</p>
+            <p class="text-suave">Horario: {{ \App\Models\LandingSetting::get('horario', config('gym.horario')) ?: '-' }}</p>
         </div>
         <div class="bg-panel border-2 border-borde h-64 flex items-center justify-center text-suave">Mapa</div>
     </section>
 
     <footer class="bg-panel border-t-2 border-borde mt-10 p-6 text-center text-suave">
-        <p>{{ config('gym.nombre') }} · {{ config('gym.direccion') }} · {{ config('gym.telefono') }} · {{ config('gym.correo') }}</p>
-        <p class="text-xs mt-2">Los planes están sujetos a cambios.</p>
+        <p>{{ \App\Models\LandingSetting::get('hero_titulo', config('gym.nombre')) }} · {{ \App\Models\LandingSetting::get('direccion', config('gym.direccion')) }} · {{ \App\Models\LandingSetting::get('telefono', config('gym.telefono')) }} · {{ \App\Models\LandingSetting::get('correo', config('gym.correo')) }}</p>
+        <p class="text-xs mt-2">{{ \App\Models\LandingSetting::get('footer', 'Los planes están sujetos a cambios.') }}</p>
     </footer>
 
     <script>

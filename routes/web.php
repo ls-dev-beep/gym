@@ -9,6 +9,7 @@ use App\Http\Controllers\CredencialController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InstructorController;
 use App\Http\Controllers\LandingImagenController;
+use App\Http\Controllers\LandingSettingController;
 use App\Http\Controllers\InventarioController;
 use App\Http\Controllers\MembresiaController;
 use App\Http\Controllers\PagoController;
@@ -154,6 +155,8 @@ Route::middleware('auth')->group(function () {
 
     // ---------- Clases: agenda y asistencia (tambien el entrenador) ----------
     // ---------- Productos (administrador y recepcion) ----------
+
+Route::middleware('rol:administrador')->patch('/landing-settings', [LandingSettingController::class, 'update'])->name('landing_settings.update');
 
 Route::middleware('rol:administrador')->prefix('landing-imagenes')->name('landing_imagenes.')->group(function () {
     Route::get('/', [LandingImagenController::class, 'index'])->name('index');

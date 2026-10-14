@@ -7,6 +7,32 @@
     <div class="franja"></div>
     @if(session('ok'))<div class="mb-4 p-3 bg-panel border-2 border-borde text-marca">{{ session('ok') }}</div>@endif
 
+    <form method="POST" action="{{ route('landing_settings.update') }}" class="bg-panel border-2 border-borde p-6 space-y-4 mb-6">
+        @csrf @method('PATCH')
+        <h2 class="titulo text-2xl">Textos del landing</h2>
+        <div class="grid gap-4 md:grid-cols-2">
+            @foreach ([
+                ['hero_titulo', 'Título hero', \App\Models\LandingSetting::get('hero_titulo', config('gym.nombre'))],
+                ['hero_subtitulo', 'Subtítulo hero', \App\Models\LandingSetting::get('hero_subtitulo', 'Transforma tu cuerpo...')],
+                ['direccion', 'Dirección', \App\Models\LandingSetting::get('direccion', config('gym.direccion'))],
+                ['telefono', 'Teléfono', \App\Models\LandingSetting::get('telefono', config('gym.telefono'))],
+                ['correo', 'Correo', \App\Models\LandingSetting::get('correo', config('gym.correo'))],
+                ['horario', 'Horario', \App\Models\LandingSetting::get('horario', config('gym.horario'))],
+                ['footer', 'Footer', \App\Models\LandingSetting::get('footer', 'Los planes están sujetos a cambios.')],
+            ] as [$name, $label, $val])
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-suave mb-1.5">{{ $label }}</label>
+                    @if($name === 'hero_subtitulo' || $name === 'footer')
+                        <textarea name="{{ $name }}" class="campo">{{ $val }}</textarea>
+                    @else
+                        <input name="{{ $name }}" value="{{ $val }}" class="campo">
+                    @endif
+                </div>
+            @endforeach
+        </div>
+        <button class="titulo bg-marca text-sobre-marca text-xl px-6 py-3 hover:brightness-110 transition">Guardar textos</button>
+    </form>
+
     <form method="POST" action="{{ route('landing_imagenes.store') }}" enctype="multipart/form-data" class="bg-panel border-2 border-borde p-6 space-y-4 mb-6">
         @csrf
         <div class="grid gap-4 md:grid-cols-4">
