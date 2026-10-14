@@ -140,10 +140,6 @@ Route::middleware('auth')->group(function () {
 
     // ---------- Clases: agenda y asistencia (tambien el entrenador) ----------
     // ---------- Productos (administrador y recepcion) ----------
-Route::middleware('rol:administrador,recepcion')->group(function () {
-    Route::get('/inventario', [InventarioController::class, 'index'])->name('inventario.index');
-    Route::patch('/inventario/{producto}/stock', [InventarioController::class, 'ajustar'])->name('inventario.ajustar');
-});
 
 Route::middleware('rol:administrador,recepcion')->prefix('activos')->name('activos.')->group(function () {
     Route::get('/', [ActivoController::class, 'index'])->name('index');
