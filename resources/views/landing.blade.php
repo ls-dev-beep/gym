@@ -36,7 +36,7 @@
         <h2 class="titulo text-3xl mb-3">Galería</h2>
         <div class="columns-2 md:columns-4 gap-2 space-y-2">
             @forelse ($galeria as $img)
-                <div class="break-inside-avoid bg-panel border-2 border-borde overflow-hidden mb-2"><img src="{{ asset('storage/'.$img->path) }}" class="w-full h-auto"></div>
+                <div class="break-inside-avoid bg-panel border-2 border-borde overflow-hidden mb-2 transition hover:scale-[1.02]" style="box-shadow: 0 0 18px rgba(250,204,21,0.35);"><img src="{{ asset('storage/'.$img->path) }}" class="w-full h-auto"></div>
             @empty
                 <div class="bg-panel border-2 border-borde h-32 flex items-center justify-center text-suave col-span-4">Agrega imágenes desde el panel</div>
             @endforelse
