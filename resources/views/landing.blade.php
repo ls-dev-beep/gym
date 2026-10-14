@@ -9,6 +9,7 @@
         .carousel-slide { min-width: 100%; }
     </style>
     <style>
+        .carousel-slide { height: 100%; }
         [data-tema="amarillo"] .glow { box-shadow: 0 0 18px rgba(250, 204, 21, 0.35); }
         [data-tema="morado"] .glow { box-shadow: 0 0 18px rgba(168, 85, 247, 0.35); }
         [data-tema="rojo"] .glow { box-shadow: 0 0 18px rgba(239, 68, 68, 0.35); }
