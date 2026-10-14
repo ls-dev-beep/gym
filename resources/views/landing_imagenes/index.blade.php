@@ -61,7 +61,7 @@
             </div>
             <div>
                 <label class="block text-xs font-semibold uppercase text-suave mb-1.5">Imagen *</label>
-                <input type="file" name="imagen" accept="image/*" required class="campo">
+                <input type="file" name="imagen[]" accept="image/*" multiple required class="campo">
             </div>
         </div>
         <button class="titulo bg-marca text-sobre-marca text-xl px-6 py-3 hover:brightness-110 transition">Subir</button>

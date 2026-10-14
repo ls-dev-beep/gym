@@ -20,7 +20,8 @@ class LandingImagenController extends Controller
             'seccion' => ['required', 'in:carrusel,galeria'],
             'titulo' => ['nullable', 'string', 'max:100'],
             'orden' => ['nullable', 'integer', 'min:0'],
-            'imagen' => ['required', 'image', 'max:4096'],
+            'imagen' => ['required'],
+            'imagen.*' => ['image', 'max:4096'],
         ], ['required' => 'El campo :attribute es obligatorio.'], [
             'seccion' => 'seccion',
             'titulo' => 'titulo',
@@ -28,17 +29,19 @@ class LandingImagenController extends Controller
             'imagen' => 'imagen',
         ]);
 
-        $path = $request->file('imagen')->store('landing', 'public');
+        $files = is_array($request->file('imagen')) ? $request->file('imagen') : [$request->file('imagen')];
+        foreach ($files as $file) {
+            $path = $file->store('landing', 'public');
+            LandingImagen::create([
+                'seccion' => $datos['seccion'],
+                'titulo' => $datos['titulo'] ?? null,
+                'orden' => $datos['orden'] ?? 0,
+                'path' => $path,
+                'activo' => true,
+            ]);
+        }
 
-        LandingImagen::create([
-            'seccion' => $datos['seccion'],
-            'titulo' => $datos['titulo'] ?? null,
-            'orden' => $datos['orden'] ?? 0,
-            'path' => $path,
-            'activo' => true,
-        ]);
-
-        return back()->with('ok', 'Imagen agregada.');
+        return back()->with('ok', count($files) . ' imagen(es) agregada(s).');
     }
 
     public function update(Request $request, LandingImagen $imagen): RedirectResponse
