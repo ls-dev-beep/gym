@@ -7,6 +7,7 @@ use App\Http\Controllers\EjercicioController;
 use App\Http\Controllers\CredencialController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InstructorController;
+use App\Http\Controllers\InventarioController;
 use App\Http\Controllers\MembresiaController;
 use App\Http\Controllers\PagoController;
 use App\Http\Controllers\ProductoController;
@@ -138,6 +139,10 @@ Route::middleware('auth')->group(function () {
 
     // ---------- Clases: agenda y asistencia (tambien el entrenador) ----------
     // ---------- Productos (administrador y recepcion) ----------
+Route::middleware('rol:administrador,recepcion')->group(function () {
+    Route::get('/inventario', [InventarioController::class, 'index'])->name('inventario.index');
+    Route::patch('/inventario/{producto}/stock', [InventarioController::class, 'ajustar'])->name('inventario.ajustar');
+});
 Route::middleware('rol:administrador,recepcion')->prefix('productos')->name('productos.')->group(function () {
         Route::get('/', [ProductoController::class, 'index'])->name('index');
         Route::get('/crear', [ProductoController::class, 'create'])->name('create');
