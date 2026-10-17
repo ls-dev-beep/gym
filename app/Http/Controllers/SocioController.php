@@ -76,15 +76,24 @@ class SocioController extends Controller
                 $correo = $datos['correo'] ?? ('socio' . $socio->id . '@temp.local');
                 $rolSocio = Rol::where('nombre', 'socio')->first();
                 if ($rolSocio) {
-                    $temporal = Str::random(12);
-                    $usuario = Usuario::create([
-                        'rol_id' => $rolSocio->id,
-                        'sucursal_id' => $socio->sucursal_id,
-                        'correo' => $correo,
-                        'password_hash' => Hash::make($temporal),
-                        'debe_cambiar_password' => true,
-                        'activo' => true,
-                    ]);
+                    // Si ya existe un usuario con ese correo, úsalo y actualiza rol si es necesario
+                    $usuario = Usuario::where('correo', $correo)->first();
+                    if ($usuario) {
+                        if ($usuario->rol_id !== $rolSocio->id) {
+                            $usuario->update(['rol_id' => $rolSocio->id, 'debe_cambiar_password' => true]);
+                        }
+                        $temporal = null; // ya tiene contraseña
+                    } else {
+                        $temporal = Str::random(12);
+                        $usuario = Usuario::create([
+                            'rol_id' => $rolSocio->id,
+                            'sucursal_id' => $socio->sucursal_id,
+                            'correo' => $correo,
+                            'password_hash' => Hash::make($temporal),
+                            'debe_cambiar_password' => true,
+                            'activo' => true,
+                        ]);
+                    }
                     $socio->update(['usuario_id' => $usuario->id]);
                     $cuentaCreada = ['correo' => $correo, 'temporal' => $temporal];
                 }
@@ -95,7 +104,11 @@ class SocioController extends Controller
 
         $mensaje = 'Socio registrado correctamente.';
         if ($cuentaCreada) {
-            $mensaje .= ' Cuenta creada: ' . $cuentaCreada['correo'] . ' / contraseña temporal: ' . $cuentaCreada['temporal'];
+            if ($cuentaCreada['temporal']) {
+                $mensaje .= ' Cuenta creada: ' . $cuentaCreada['correo'] . ' / contraseña temporal: ' . $cuentaCreada['temporal'];
+            } else {
+                $mensaje .= ' Usuario vinculado a cuenta existente: ' . $cuentaCreada['correo'] . ' (debe cambiar contraseña al entrar).';
+            }
         }
 
         return redirect()->route('socios.show', $socio)->with('ok', $mensaje);
