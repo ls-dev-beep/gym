@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
            'rol' => \App\Http\Middleware\EnsureRole::class,
        ]);
        $middleware->appendToGroup('web', \App\Http\Middleware\PreventBackHistory::class);
+       $middleware->appendToGroup('web', \App\Http\Middleware\RedirectIfMustChangePassword::class);
    })
     ->withExceptions(function (Exceptions $exceptions) {
         //

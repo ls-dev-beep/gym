@@ -23,6 +23,7 @@ class Usuario extends Authenticatable
     {
         return [
             'activo' => 'boolean',
+            'debe_cambiar_password' => 'boolean',
             'ultimo_acceso' => 'datetime',
             'creado_en' => 'datetime',
         ];

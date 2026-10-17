@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Rol;
 use App\Models\Socio;
+use App\Models\Usuario;
 use App\Models\Sucursal;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -63,15 +66,39 @@ class SocioController extends Controller
         );
         $datos = $this->prepararDatos($request, $datos);
 
-        $socio = DB::transaction(function () use ($datos) {
+        $cuentaCreada = null;
+        $socio = DB::transaction(function () use ($datos, &$cuentaCreada) {
             // Codigo temporal; luego se reemplaza por S00001, S00002...
             $socio = Socio::create($datos + ['codigo' => 'TMP' . Str::random(10)]);
             $socio->update(['codigo' => 'S' . str_pad((string) $socio->id, 5, '0', STR_PAD_LEFT)]);
 
+            if (! $socio->usuario_id) {
+                $correo = $datos['correo'] ?? ('socio' . $socio->id . '@temp.local');
+                $rolSocio = Rol::where('nombre', 'socio')->first();
+                if ($rolSocio) {
+                    $temporal = Str::random(12);
+                    $usuario = Usuario::create([
+                        'rol_id' => $rolSocio->id,
+                        'sucursal_id' => $socio->sucursal_id,
+                        'correo' => $correo,
+                        'password_hash' => Hash::make($temporal),
+                        'debe_cambiar_password' => true,
+                        'activo' => true,
+                    ]);
+                    $socio->update(['usuario_id' => $usuario->id]);
+                    $cuentaCreada = ['correo' => $correo, 'temporal' => $temporal];
+                }
+            }
+
             return $socio;
         });
 
-        return redirect()->route('socios.show', $socio)->with('ok', 'Socio registrado correctamente.');
+        $mensaje = 'Socio registrado correctamente.';
+        if ($cuentaCreada) {
+            $mensaje .= ' Cuenta creada: ' . $cuentaCreada['correo'] . ' / contraseña temporal: ' . $cuentaCreada['temporal'];
+        }
+
+        return redirect()->route('socios.show', $socio)->with('ok', $mensaje);
     }
 
     public function show(Request $request, Socio $socio)

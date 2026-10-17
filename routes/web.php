@@ -3,6 +3,7 @@
 use App\Http\Controllers\AccesoController;
 use App\Http\Controllers\ActivoController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\CambioPasswordController;
 use App\Http\Controllers\ClaseController;
 use App\Http\Controllers\EjercicioController;
 use App\Http\Controllers\CredencialController;
@@ -48,6 +49,11 @@ Route::middleware('guest')->group(function () {
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'show'])->name('login');
     Route::post('/login', [LoginController::class, 'login']);
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/cambio-password', [CambioPasswordController::class, 'show'])->name('password.change');
+    Route::post('/cambio-password', [CambioPasswordController::class, 'update'])->name('password.change.update');
 });
 
 Route::middleware('auth')->group(function () {

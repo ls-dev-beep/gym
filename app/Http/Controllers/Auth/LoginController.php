@@ -53,7 +53,12 @@ class LoginController extends Controller
         RateLimiter::clear($llave);
         $request->session()->regenerate();
 
-        Auth::user()->forceFill(['ultimo_acceso' => now()])->save();
+        $usuario = Auth::user();
+        $usuario->forceFill(['ultimo_acceso' => now()])->save();
+
+        if ($usuario->debe_cambiar_password) {
+            return redirect()->route('password.change');
+        }
 
         return redirect()->intended(route('dashboard'));
     }
