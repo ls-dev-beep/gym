@@ -2,7 +2,7 @@
 <html lang="es" data-tema="{{ \App\Models\LandingSetting::get('tema', config('gym.tema')) }}">
 <head>
     @include('partials.cabecera')
-    <title>Configuracion inicial — {{ config('gym.nombre') }}</title>
+    <title>Crear contraseña — {{ config('gym.nombre') }}</title>
 </head>
 <body class="bg-fondo text-texto font-sans min-h-screen">
     <div class="max-w-xl mx-auto mt-16 bg-panel border-2 border-borde p-8 space-y-6">
