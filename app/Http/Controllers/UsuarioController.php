@@ -58,17 +58,20 @@ class UsuarioController extends Controller
 
         $this->exigirSucursalSiHaceFalta($datos);
 
+        $rol = Rol::find($datos['rol_id']);
         $usuario = Usuario::create([
             'rol_id' => $datos['rol_id'],
             'sucursal_id' => $datos['sucursal_id'] ?? null,
             'correo' => $datos['correo'],
             'password_hash' => Hash::make($datos['password']),
+            'debe_cambiar_password' => $rol?->nombre === 'socio',
             'activo' => $request->boolean('activo'),
         ]);
 
         $this->bitacora($request, 'USUARIO_CREADO', $usuario, [
             'correo' => $usuario->correo,
             'rol_id' => $usuario->rol_id,
+            'debe_cambiar_password' => $usuario->debe_cambiar_password,
         ]);
 
         return redirect()->route('usuarios.index')->with('ok', 'Usuario creado correctamente.');
@@ -120,6 +123,9 @@ class UsuarioController extends Controller
         $cambioPassword = ! empty($datos['password']);
         if ($cambioPassword) {
             $cambios['password_hash'] = Hash::make($datos['password']);
+            if ($nuevoRol?->nombre === 'socio') {
+                $cambios['debe_cambiar_password'] = true;
+            }
         }
 
         $usuario->update($cambios);
