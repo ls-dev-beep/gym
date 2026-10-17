@@ -21,6 +21,10 @@
             <label class="block text-xs font-semibold uppercase text-suave mb-1.5">Objetivo</label>
             <input name="objetivo" value="{{ old('objetivo') }}" class="campo">
         </div>
+        <div class="md:col-span-2">
+            <label class="block text-xs font-semibold uppercase text-suave mb-1.5">Contenido de la rutina (ejercicios, series, repeticiones, descanso...)</label>
+            <textarea name="contenido" rows="8" class="campo">{{ old('contenido') }}</textarea>
+        </div>
         <div>
             <label class="block text-xs font-semibold uppercase text-suave mb-1.5">Fecha inicio *</label>
             <input type="date" name="fecha_inicio" value="{{ old('fecha_inicio', $rutina->fecha_inicio) }}" required class="campo">
