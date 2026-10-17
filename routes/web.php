@@ -13,6 +13,7 @@ use App\Http\Controllers\LandingSettingController;
 use App\Http\Controllers\InventarioController;
 use App\Http\Controllers\MembresiaController;
 use App\Http\Controllers\PagoController;
+use App\Http\Controllers\PortalController;
 use App\Http\Controllers\ProductoController;
 use App\Http\Controllers\PlanController;
 use App\Http\Controllers\ReservacionController;
@@ -203,6 +204,8 @@ Route::middleware('rol:administrador,entrenador')->prefix('rutinas')->name('ruti
     Route::post('/', [RutinaController::class, 'store'])->name('store');
 });
 Route::middleware('rol:administrador')->get('/reportes', [ReporteController::class, 'index'])->name('reportes.index');
+
+Route::middleware('rol:socio')->get('/portal', [PortalController::class, 'index'])->name('portal.index');
 
 Route::middleware('rol:administrador,recepcion,entrenador')->group(function () {
         Route::get('/clases', [SesionClaseController::class, 'index'])->name('clases.index');

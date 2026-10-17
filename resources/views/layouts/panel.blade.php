@@ -13,6 +13,7 @@
     // Cuando exista la ruta, el enlace se activa solo.
     $menu = [
         ['Panel',             'dashboard',        ['administrador', 'recepcion', 'entrenador', 'socio']],
+        ['Portal',            'portal.index',     ['socio']],
         ['Socios',            'socios.index',     ['administrador', 'recepcion', 'entrenador']],
         ['Membresías',        'membresias.index', ['administrador', 'recepcion']],
         ['Planes',            'planes.index',     ['administrador']],
