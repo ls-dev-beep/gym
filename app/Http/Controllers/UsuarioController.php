@@ -64,7 +64,7 @@ class UsuarioController extends Controller
             'sucursal_id' => $datos['sucursal_id'] ?? null,
             'correo' => $datos['correo'],
             'password_hash' => Hash::make($datos['password']),
-            'debe_cambiar_password' => $rol?->nombre === 'socio',
+            'debe_cambiar_password' => false, // no forzar cambio inmediato
             'activo' => $request->boolean('activo'),
         ]);
 
@@ -123,9 +123,6 @@ class UsuarioController extends Controller
         $cambioPassword = ! empty($datos['password']);
         if ($cambioPassword) {
             $cambios['password_hash'] = Hash::make($datos['password']);
-            if ($nuevoRol?->nombre === 'socio') {
-                $cambios['debe_cambiar_password'] = true;
-            }
         }
 
         $usuario->update($cambios);

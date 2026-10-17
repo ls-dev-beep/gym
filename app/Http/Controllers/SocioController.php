@@ -80,7 +80,7 @@ class SocioController extends Controller
                     $usuario = Usuario::where('correo', $correo)->first();
                     if ($usuario) {
                         if ($usuario->rol_id !== $rolSocio->id) {
-                            $usuario->update(['rol_id' => $rolSocio->id, 'debe_cambiar_password' => true]);
+                            $usuario->update(['rol_id' => $rolSocio->id]);
                         }
                         $temporal = null; // ya tiene contraseña
                     } else {
@@ -90,7 +90,7 @@ class SocioController extends Controller
                             'sucursal_id' => $socio->sucursal_id,
                             'correo' => $correo,
                             'password_hash' => Hash::make($temporal),
-                            'debe_cambiar_password' => true,
+                            'debe_cambiar_password' => false, // no forzar cambio inmediato
                             'activo' => true,
                         ]);
                     }
