@@ -3,7 +3,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Instructor;
 use App\Models\Rutina;
-use App\Models\Socio;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
@@ -19,7 +18,6 @@ class RutinaController extends Controller
     {
         return view('rutinas.create', [
             'rutina' => new Rutina(['activa' => true, 'fecha_inicio' => now()->toDateString()]),
-            'socios' => Socio::where('activo', true)->orderBy('apellidos')->get(),
             'instructores' => Instructor::where('activo', true)->orderBy('apellidos')->get(),
         ]);
     }
@@ -27,7 +25,7 @@ class RutinaController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $datos = $request->validate([
-            'socio_id' => ['required', 'exists:socios,id'],
+            'socio_id' => ['nullable', 'exists:socios,id'],
             'instructor_id' => ['nullable', 'exists:instructores,id'],
             'nombre' => ['required', 'string', 'max:100'],
             'objetivo' => ['nullable', 'string', 'max:100'],
@@ -35,7 +33,6 @@ class RutinaController extends Controller
             'fecha_fin' => ['nullable', 'date', 'after_or_equal:fecha_inicio'],
             'activa' => ['nullable', 'boolean'],
         ], ['required' => 'El campo :attribute es obligatorio.'], [
-            'socio_id' => 'socio',
             'instructor_id' => 'instructor',
             'nombre' => 'nombre',
             'objetivo' => 'objetivo',

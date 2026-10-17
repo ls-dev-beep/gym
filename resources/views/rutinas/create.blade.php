@@ -5,14 +5,6 @@
     @csrf
     <div class="grid gap-5 md:grid-cols-2">
         <div>
-            <label class="block text-xs font-semibold uppercase text-suave mb-1.5">Socio *</label>
-            <select name="socio_id" required class="campo">
-                @foreach($socios as $s)
-                    <option value="{{ $s->id }}">{{ $s->nombre }} {{ $s->apellidos }}</option>
-                @endforeach
-            </select>
-        </div>
-        <div>
             <label class="block text-xs font-semibold uppercase text-suave mb-1.5">Instructor</label>
             <select name="instructor_id" class="campo">
                 <option value="">Sin instructor</option>
