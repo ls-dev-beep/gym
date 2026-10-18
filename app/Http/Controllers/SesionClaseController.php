@@ -7,6 +7,7 @@ use App\Models\Clase;
 use App\Models\Instructor;
 use App\Models\Reservacion;
 use App\Models\SesionClase;
+use App\Models\Socio;
 use App\Models\Sucursal;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -167,10 +168,17 @@ class SesionClaseController extends Controller
         $puedeAsistencia = $puedeGestionar
             || ($rol === 'entrenador' && (int) $sesion->instructor?->usuario_id === (int) $usuario->id);
 
+        // Si quien mira es el socio, se muestra su propia reservación (si tiene)
+        $miReservacion = null;
+        if ($rol === 'socio') {
+            $socioId = Socio::where('usuario_id', $usuario->id)->value('id');
+            $miReservacion = $socioId ? $reservaciones->firstWhere('socio_id', $socioId) : null;
+        }
+
         $fin = $sesion->inicia_en->copy()->addMinutes($sesion->clase->duracion_min);
 
         return view('clases.sesiones.show', compact(
-            'sesion', 'confirmados', 'espera', 'fin', 'puedeGestionar', 'puedeAsistencia'
+            'sesion', 'confirmados', 'espera', 'fin', 'puedeGestionar', 'puedeAsistencia', 'miReservacion'
         ));
     }
 

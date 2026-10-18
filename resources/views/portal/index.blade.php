@@ -19,8 +19,9 @@
             @if($rutina)
                 <p class="font-semibold">{{ $rutina->nombre }}</p>
                 <p class="text-suave">{{ $rutina->objetivo ?: 'Sin objetivo' }}</p>
+                <a href="{{ route('rutinas.show', $rutina) }}" class="inline-block mt-3 font-semibold uppercase text-sm text-marca hover:underline">Ver rutina completa →</a>
             @else
-                <p class="text-suave">Sin rutina asignada.</p>
+                <p class="text-suave">Sin rutina asignada. Puedes consultar las <a href="{{ route('rutinas.index') }}" class="text-marca hover:underline">rutinas disponibles</a>.</p>
             @endif
         </div>
     </section>

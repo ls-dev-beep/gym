@@ -204,20 +204,30 @@ Route::middleware('rol:administrador,entrenador')->prefix('ejercicios')->name('e
     Route::delete('/{ejercicio}', [EjercicioController::class, 'destroy'])->name('destroy');
 });
 
-Route::middleware('rol:administrador,entrenador')->prefix('rutinas')->name('rutinas.')->group(function () {
-    Route::get('/', [RutinaController::class, 'index'])->name('index');
-    Route::get('/crear', [RutinaController::class, 'create'])->name('create');
-    Route::post('/', [RutinaController::class, 'store'])->name('store');
+// Rutinas: el personal las gestiona; el socio solo las observa
+Route::prefix('rutinas')->name('rutinas.')->group(function () {
+    Route::middleware('rol:administrador,entrenador')->group(function () {
+        Route::get('/crear', [RutinaController::class, 'create'])->name('create');
+        Route::post('/', [RutinaController::class, 'store'])->name('store');
+    });
+    Route::middleware('rol:administrador,entrenador,socio')->group(function () {
+        Route::get('/', [RutinaController::class, 'index'])->name('index');
+        Route::get('/{rutina}', [RutinaController::class, 'show'])->whereNumber('rutina')->name('show');
+    });
 });
 Route::middleware('rol:administrador')->get('/reportes', [ReporteController::class, 'index'])->name('reportes.index');
 
 Route::middleware('rol:socio')->get('/portal', [PortalController::class, 'index'])->name('portal.index');
 
-Route::middleware('rol:administrador,recepcion,entrenador')->group(function () {
+// Agenda de clases: el socio también puede consultarla, pero solo observarla
+    Route::middleware('rol:administrador,recepcion,entrenador,socio')->group(function () {
         Route::get('/clases', [SesionClaseController::class, 'index'])->name('clases.index');
         Route::get('/clases/sesiones/{sesion}', [SesionClaseController::class, 'show'])
             ->whereNumber('sesion')->name('clases.sesiones.show');
-        Route::patch('/clases/reservaciones/{reservacion}/asistencia', [ReservacionController::class, 'asistencia'])
-            ->name('clases.reservaciones.asistencia');
     });
+
+    // Marcar asistencia sigue siendo exclusivo del personal
+    Route::middleware('rol:administrador,recepcion,entrenador')
+        ->patch('/clases/reservaciones/{reservacion}/asistencia', [ReservacionController::class, 'asistencia'])
+        ->name('clases.reservaciones.asistencia');
 });

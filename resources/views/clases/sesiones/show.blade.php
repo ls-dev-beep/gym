@@ -61,6 +61,22 @@
         </div>
     </section>
 
+    @if ($miReservacion)
+        @php
+            $mensajesMiReservacion = [
+                'reservada' => ['Estás inscrito en esta clase', 'border-marca text-marca'],
+                'asistio' => ['Asististe a esta clase', 'border-marca text-marca'],
+                'no_asistio' => ['No asististe a esta clase', 'border-peligro text-peligro'],
+                'lista_espera' => ['Estás en la lista de espera', 'border-marca text-marca'],
+                'cancelada' => ['Tu reservación fue cancelada', 'border-borde text-suave'],
+            ];
+            [$textoReservacion, $claseReservacion] = $mensajesMiReservacion[$miReservacion->estado] ?? ['Tienes una reservación en esta clase', 'border-borde text-suave'];
+        @endphp
+        <div class="bg-panel border-2 {{ $claseReservacion }} p-5">
+            <p class="titulo text-2xl">{{ $textoReservacion }}</p>
+        </div>
+    @endif
+
     @if ($puedeGestionar && ! $sesion->cancelada && $futura)
         <form method="POST" action="{{ route('clases.reservar', $sesion) }}" class="flex flex-wrap gap-3">
             @csrf
@@ -71,6 +87,8 @@
         @error('codigo') <p class="text-sm text-peligro -mt-4">{{ $message }}</p> @enderror
     @endif
 
+    {{-- Las listas de inscritos solo las ve el personal; el socio solo observa --}}
+    @if ($puedeGestionar || $puedeAsistencia)
     <section class="bg-panel border-2 border-borde">
         <h2 class="titulo text-2xl px-5 py-4 border-b-2 border-borde">Inscritos ({{ $ocupados }})</h2>
 
@@ -140,5 +158,6 @@
                 </div>
             @endforeach
         </section>
+    @endif
     @endif
 @endsection

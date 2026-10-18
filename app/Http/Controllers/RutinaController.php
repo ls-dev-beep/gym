@@ -5,16 +5,59 @@ use App\Models\Ejercicio;
 use App\Models\Instructor;
 use App\Models\Rutina;
 use App\Models\RutinaEjercicio;
+use App\Models\Socio;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class RutinaController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $rutinas = Rutina::with(['socio', 'instructor'])->orderByDesc('fecha_inicio')->get();
-        return view('rutinas.index', compact('rutinas'));
+        $usuario = $request->user();
+        $esStaff = in_array($usuario->rol->nombre, ['administrador', 'entrenador'], true);
+
+        $consulta = Rutina::with(['socio', 'instructor'])->orderByDesc('fecha_inicio');
+
+        if (! $esStaff) {
+            // El socio solo observa: ve las rutinas generales y las suyas
+            $socioId = Socio::where('usuario_id', $usuario->id)->value('id');
+            $consulta->where(function ($q) use ($socioId) {
+                $q->whereNull('socio_id');
+                if ($socioId) {
+                    $q->orWhere('socio_id', $socioId);
+                }
+            });
+        }
+
+        return view('rutinas.index', [
+            'rutinas' => $consulta->get(),
+            'puedeCrear' => $esStaff,
+        ]);
+    }
+
+    public function show(Request $request, Rutina $rutina)
+    {
+        $usuario = $request->user();
+        $esStaff = in_array($usuario->rol->nombre, ['administrador', 'entrenador'], true);
+
+        if (! $esStaff) {
+            // Un socio solo puede ver rutinas generales o las suyas
+            $socioId = Socio::where('usuario_id', $usuario->id)->value('id');
+
+            if ($rutina->socio_id !== null && (int) $rutina->socio_id !== (int) $socioId) {
+                abort(403, 'Esta rutina pertenece a otro socio.');
+            }
+        }
+
+        $rutina->load([
+            'socio',
+            'instructor',
+            'rutinaEjercicios' => fn ($q) => $q->orderBy('orden'),
+            'rutinaEjercicios.ejercicio',
+        ]);
+
+        return view('rutinas.show', compact('rutina'));
     }
 
     public function create()
