@@ -38,10 +38,10 @@ Sistema web para la gestión de un gimnasio, desarrollado con Laravel y Livewire
 
 Luis Santiago Fabián Tejocote
 Estudiante de Informática Administrativa · UAEMEX
-#Primer inicio
+# Primer inicio
 <img width="1366" height="635" alt="image" src="https://github.com/user-attachments/assets/b978d764-0ac2-4912-99c1-a5d0fdd8edd1" />
-#login
+# login
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/413092ad-cab0-418f-bdc6-0f94e906dd77" />
-#Panel
+# Panel
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/5255c878-2c75-425d-93d6-a95786d3c291" />
 
